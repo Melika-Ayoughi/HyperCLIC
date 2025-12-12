@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH -p gpu
+#SBATCH --gpus=1
+#SBATCH -t 20:00:00
+#SBATCH -o /home/XXXX-6/output/clvision-challenge-2022/baseline/egoobject_icarl_val/log.out
+
+
+module list
+module load 2022
+module load CUDA/11.6.0
+
+cd clvision-challenge-2022/
+
+python qualitative_analysis.py \
+--val \
+--EXP_NAME "egoobject_icarl_val" \
+--baseline "icarl" \
+--n_experiences 15 \
+--batch_size 90 \
+--train_epochs 3 \
+--benchmark "egoobjects_challenge" \
+--distil_type "sigmoid" \
+--distil_type_ce "ce2" \
+--lamb 1 \
+--c 10 \
+--evaluation "NCM" \
+--embedding_dir "../embeddings/entailment/egoobject_entailment_dim64_150_50_separated_lr1_500e" \
+--lr 2 \
+--temperature 0.1 \
+--emb_size 64 \
+--memory_size 3500
